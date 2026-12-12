@@ -14,6 +14,7 @@
       --accent-dim: rgba(74, 222, 128, 0.15);
       --danger: #f87171;
       --warn: #fbbf24;
+      --notice: #38bdf8;
     }
 
     * {
@@ -203,6 +204,10 @@
       border-color: var(--danger);
     }
 
+    .report-card.notice-card {
+      border-color: var(--notice);
+    }
+
     .report-title {
       font-size: 1.2rem;
       color: var(--accent);
@@ -213,6 +218,10 @@
 
     .report-card.lvl3-card .report-title {
       color: var(--danger);
+    }
+
+    .report-card.notice-card .report-title {
+      color: var(--notice);
     }
 
     .report-card img {
@@ -244,6 +253,11 @@
       font-weight: bold;
     }
 
+    .notice-level {
+      color: var(--notice);
+      font-weight: bold;
+    }
+
     /* Level 3 Header & Password Gate */
     .lvl3-banner {
       background: var(--panel);
@@ -255,6 +269,19 @@
 
     .lvl3-banner h2 {
       color: var(--danger);
+      font-size: 1.2rem;
+    }
+
+    .notice-banner {
+      background: var(--panel);
+      border: 1px solid var(--notice);
+      border-left: 5px solid var(--notice);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .notice-banner h2 {
+      color: var(--notice);
       font-size: 1.2rem;
     }
 
@@ -374,7 +401,7 @@
       </div>
     </section>
 
-    <!-- Level 3 Access Section (Password: MRC231) -->
+    <!-- Level 3 Access Section (Passwords: MRC231 & Icyicy) -->
     <section id="section-lvl3" class="section-box">
       <div id="lvl3-gate" class="gate-box">
         <h2>[RESTRICTED // LEVEL 3 CLEARANCE REQUIRED]</h2>
@@ -384,6 +411,7 @@
         <div id="lvl3-error" class="error-msg"></div>
       </div>
 
+      <!-- Standard Level 3 View (Password: MRC231) -->
       <div id="lvl3-content" style="display: none;">
         <div class="lvl3-banner">
           <h2>Oddities (Unclear or yet to be logged)</h2>
@@ -401,8 +429,26 @@
           <h2 class="report-title">Map Portals</h2>
           <img src="irtmO_004.jpg" alt="Map Portals">
           <div class="report-meta">
-            <p><span class="label">Description:</span> Unknown portals that transport the user to a different place</p>
+            <p><span class="label">Description:</span> Portals that transport the user to a different place</p>
             <p><span class="label">Danger level:</span> <span class="danger-level">Keter</span></p>
+          </div>
+        </article>
+
+        <button type="button" class="lvl3-btn small-btn" onclick="lockLvl3()">LOCK LEVEL 3 ACCESS</button>
+      </div>
+
+      <!-- Secret View (Password: Icyicy) -->
+      <div id="icy-content" style="display: none;">
+        <div class="notice-banner">
+          <h2>[RESTRICTED // SPECIAL NOTICE ARCHIVE]</h2>
+        </div>
+
+        <article class="report-card notice-card">
+          <h2 class="report-title">IRTM O_005</h2>
+          <img src="irtmO_005.jpg" alt="IRTM O_005">
+          <div class="report-meta">
+            <p><span class="label">Description:</span> a christmas whisperer</p>
+            <p><span class="label">Danger level:</span> <span class="notice-level">Notice</span></p>
           </div>
         </article>
 
@@ -413,7 +459,7 @@
 
   <script>
     const LVL3_PASSWORD = "MRC231";
-    let lvl3Unlocked = false;
+    const ICY_PASSWORD = "Icyicy";
 
     // Wait 5 seconds, then fade out loading screen and show main page
     window.addEventListener("DOMContentLoaded", () => {
@@ -442,20 +488,27 @@
     function unlockLvl3() {
       const input = document.getElementById("lvl3-pass").value;
       const err = document.getElementById("lvl3-error");
+
       if (input === LVL3_PASSWORD) {
-        lvl3Unlocked = true;
         err.textContent = "";
         document.getElementById("lvl3-pass").value = "";
         document.getElementById("lvl3-gate").style.display = "none";
+        document.getElementById("icy-content").style.display = "none";
         document.getElementById("lvl3-content").style.display = "block";
+      } else if (input === ICY_PASSWORD) {
+        err.textContent = "";
+        document.getElementById("lvl3-pass").value = "";
+        document.getElementById("lvl3-gate").style.display = "none";
+        document.getElementById("lvl3-content").style.display = "none";
+        document.getElementById("icy-content").style.display = "block";
       } else {
         err.textContent = "ACCESS DENIED: INVALID LEVEL 3 CREDENTIALS.";
       }
     }
 
     function lockLvl3() {
-      lvl3Unlocked = false;
       document.getElementById("lvl3-content").style.display = "none";
+      document.getElementById("icy-content").style.display = "none";
       document.getElementById("lvl3-gate").style.display = "block";
     }
   </script>
