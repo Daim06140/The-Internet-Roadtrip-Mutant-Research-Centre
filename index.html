@@ -13,6 +13,7 @@
       --accent: #4ade80;
       --accent-dim: rgba(74, 222, 128, 0.15);
       --danger: #f87171;
+      --warn: #fbbf24;
     }
 
     * {
@@ -156,6 +157,23 @@
       color: #050805;
     }
 
+    button.lvl3-btn {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    button.lvl3-btn:hover,
+    button.lvl3-btn.active {
+      background: var(--danger);
+      color: #050805;
+    }
+
+    .small-btn {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
     /* Sections */
     .section-box {
       display: none;
@@ -181,12 +199,20 @@
       word-break: break-word;
     }
 
+    .report-card.lvl3-card {
+      border-color: var(--danger);
+    }
+
     .report-title {
       font-size: 1.2rem;
       color: var(--accent);
       margin-bottom: 14px;
       border-bottom: 1px dashed var(--border);
       padding-bottom: 8px;
+    }
+
+    .report-card.lvl3-card .report-title {
+      color: var(--danger);
     }
 
     .report-card img {
@@ -211,6 +237,59 @@
     .label {
       color: #ffffff;
       font-weight: bold;
+    }
+
+    /* Level 3 Header & Password Gate */
+    .lvl3-banner {
+      background: var(--panel);
+      border: 1px solid var(--danger);
+      border-left: 5px solid var(--danger);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .lvl3-banner h2 {
+      color: var(--danger);
+      font-size: 1.2rem;
+    }
+
+    .gate-box {
+      background: var(--panel);
+      border: 1px solid var(--danger);
+      padding: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    .gate-box h2 {
+      color: var(--danger);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .gate-box label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .gate-box input {
+      width: 100%;
+      max-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--danger);
     }
 
     /* Add New Anomaly Box */
@@ -251,13 +330,14 @@
     <header>
       <div class="clearance-tag">[CLASSIFIED ARCHIVE // LEVEL 2 CLEARANCE]</div>
       <h1>The Internet Roadtrip Mutant Research Centre Files</h1>
-      <p class="founder-note">Founded by <strong>iambaldbald_24113</strong> on Discord.</p>
+      <p class="founder-note">Founder: <strong>iambaldbald_24113</strong></p>
       <p class="co-founder-note">Co-founder: <strong>daim.p</strong></p>
     </header>
 
     <div class="nav-buttons">
       <button id="btn-reports" onclick="showSection('reports')">ANOMALOUS REPORTS</button>
       <button id="btn-add" onclick="showSection('add')">ADD NEW ANOMALY</button>
+      <button id="btn-lvl3" class="lvl3-btn" onclick="showSection('lvl3')">LEVEL 3 ACCESS</button>
     </div>
 
     <!-- Anomalous Reports Section -->
@@ -288,9 +368,39 @@
         <div class="discord-handle">daim#0812</div>
       </div>
     </section>
+
+    <!-- Level 3 Access Section (Password: MRC231) -->
+    <section id="section-lvl3" class="section-box">
+      <div id="lvl3-gate" class="gate-box">
+        <h2>[RESTRICTED // LEVEL 3 CLEARANCE REQUIRED]</h2>
+        <label for="lvl3-pass">Enter Level 3 Access Password:</label>
+        <input type="password" id="lvl3-pass" placeholder="Enter password" onkeydown="if(event.key==='Enter') unlockLvl3()" />
+        <button type="button" class="lvl3-btn" onclick="unlockLvl3()">AUTHENTICATE</button>
+        <div id="lvl3-error" class="error-msg"></div>
+      </div>
+
+      <div id="lvl3-content" style="display: none;">
+        <div class="lvl3-banner">
+          <h2>Oddities (Unclear or yet to be logged)</h2>
+        </div>
+
+        <article class="report-card lvl3-card">
+          <h2 class="report-title">IRTM O_001</h2>
+          <img src="irtmO_003.jpg" alt="IRTM O_001">
+          <div class="report-meta">
+            <p><span class="label">Description:</span> A grey flying object.</p>
+          </div>
+        </article>
+
+        <button type="button" class="lvl3-btn small-btn" onclick="lockLvl3()">LOCK LEVEL 3 ACCESS</button>
+      </div>
+    </section>
   </main>
 
   <script>
+    const LVL3_PASSWORD = "MRC231";
+    let lvl3Unlocked = false;
+
     // Wait 5 seconds, then fade out loading screen and show main page
     window.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
@@ -304,15 +414,35 @@
       }, 5000);
     });
 
-    // Switch between Anomalous Reports and Add New Anomaly
+    // Switch between sections
     function showSection(sectionName) {
-      document.getElementById("section-reports").classList.remove("visible");
-      document.getElementById("section-add").classList.remove("visible");
-      document.getElementById("btn-reports").classList.remove("active");
-      document.getElementById("btn-add").classList.remove("active");
+      ["reports", "add", "lvl3"].forEach((name) => {
+        document.getElementById("section-" + name).classList.remove("visible");
+        document.getElementById("btn-" + name).classList.remove("active");
+      });
 
       document.getElementById("section-" + sectionName).classList.add("visible");
       document.getElementById("btn-" + sectionName).classList.add("active");
+    }
+
+    function unlockLvl3() {
+      const input = document.getElementById("lvl3-pass").value;
+      const err = document.getElementById("lvl3-error");
+      if (input === LVL3_PASSWORD) {
+        lvl3Unlocked = true;
+        err.textContent = "";
+        document.getElementById("lvl3-pass").value = "";
+        document.getElementById("lvl3-gate").style.display = "none";
+        document.getElementById("lvl3-content").style.display = "block";
+      } else {
+        err.textContent = "ACCESS DENIED: INVALID LEVEL 3 CREDENTIALS.";
+      }
+    }
+
+    function lockLvl3() {
+      lvl3Unlocked = false;
+      document.getElementById("lvl3-content").style.display = "none";
+      document.getElementById("lvl3-gate").style.display = "block";
     }
   </script>
 
