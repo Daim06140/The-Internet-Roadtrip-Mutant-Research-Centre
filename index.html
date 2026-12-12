@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Internet Roadtrip Mutant Research Centre Files</title>
+  <style>
+    :root {
+      --bg: #0a0c0a;
+      --panel: #111612;
+      --border: #2a3b2c;
+      --text: #d6e4d8;
+      --accent: #4ade80;
+      --accent-dim: rgba(74, 222, 128, 0.15);
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    /* 5-Second Loading Screen */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 0.5s ease;
+    }
+
+    .spinner {
+      width: 54px;
+      height: 54px;
+      border: 4px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--accent);
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .progress-bar {
+      width: 240px;
+      height: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      animation: fillBar 5s linear forwards;
+    }
+
+    @keyframes fillBar {
+      to { width: 100%; }
+    }
+
+    /* Main Terminal Container */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .clearance-tag {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      color: #ffffff;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background: var(--panel);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 12px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button:hover,
+    button.active {
+      background: var(--accent);
+      color: #050805;
+    }
+
+    /* Sections */
+    .section-box {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Report Cards */
+    .report-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .report-title {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .report-card img {
+      max-width: 100%;
+      width: 360px;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      background: #000;
+    }
+
+    .report-meta p {
+      margin-bottom: 6px;
+    }
+
+    .label {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    /* Add New Anomaly Box */
+    .discord-box {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .discord-handle {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: var(--accent-dim);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: bold;
+      user-select: all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 5-Second Loading Screen -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <div class="loading-text">ACCESSING IRTM DATABASE...</div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Main Archive Content -->
+  <main id="main-content">
+    <header>
+      <div class="clearance-tag">[CLASSIFIED ARCHIVE // LEVEL 2 CLEARANCE]</div>
+      <h1>The Internet Roadtrip Mutant Research Centre Files</h1>
+    </header>
+
+    <div class="nav-buttons">
+      <button id="btn-reports" onclick="showSection('reports')">ANOMALOUS REPORTS</button>
+      <button id="btn-add" onclick="showSection('add')">ADD NEW ANOMALY</button>
+    </div>
+
+    <!-- Anomalous Reports Section -->
+    <section id="section-reports" class="section-box">
+      <article class="report-card">
+        <h2 class="report-title">IRTM 001: “Christmas mutants”</h2>
+        <img src="irtm001.jpg" alt="IRTM 001: Christmas mutants">
+        <div class="report-meta">
+          <p><span class="label">Description:</span> faceless people standing by a christmas tree.</p>
+          <p><span class="label">Date of sighting:</span> 2026/4/26</p>
+        </div>
+      </article>
+
+      <article class="report-card">
+        <h2 class="report-title">IRTM 002: “Nearly left-armless Nick”</h2>
+        <img src="irtm002.jpg" alt="IRTM 002: Nearly left-armless Nick">
+        <div class="report-meta">
+          <p><span class="label">Description:</span> An old cowboy with his left arm almost separated from his body, the entire right side of his body vertically compressed. No visible right arm.</p>
+          <p><span class="label">Date of sighting:</span> 2026/12/12</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Add New Anomaly Section -->
+    <section id="section-add" class="section-box">
+      <div class="discord-box">
+        <p>Send details to <strong>daim#0812</strong> on Discord to send new anomalous reports.</p>
+        <div class="discord-handle">daim#0812</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Wait 5 seconds, then fade out loading screen and show main page
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        const loader = document.getElementById("loading-screen");
+        const main = document.getElementById("main-content");
+        loader.style.opacity = "0";
+        setTimeout(() => {
+          loader.style.display = "none";
+          main.style.display = "block";
+        }, 500);
+      }, 5000);
+    });
+
+    // Switch between Anomalous Reports and Add New Anomaly
+    function showSection(sectionName) {
+      document.getElementById("section-reports").classList.remove("visible");
+      document.getElementById("section-add").classList.remove("visible");
+      document.getElementById("btn-reports").classList.remove("active");
+      document.getElementById("btn-add").classList.remove("active");
+
+      document.getElementById("section-" + sectionName).classList.add("visible");
+      document.getElementById("btn-" + sectionName).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
