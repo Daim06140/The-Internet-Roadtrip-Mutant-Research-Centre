@@ -30,6 +30,7 @@
       display: flex;
       justify-content: center;
       padding: 30px 16px;
+      overflow-x: hidden;
     }
 
     /* 5-Second Loading Screen */
@@ -91,6 +92,7 @@
       display: none;
       width: 100%;
       max-width: 780px;
+      min-width: 0;
     }
 
     header {
@@ -99,6 +101,7 @@
       padding: 24px;
       margin-bottom: 24px;
       border-left: 5px solid var(--accent);
+      overflow-wrap: anywhere;
     }
 
     .clearance-tag {
@@ -116,6 +119,12 @@
 
     .founder-note {
       margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .co-founder-note {
+      margin-top: 4px;
       font-size: 0.9rem;
       color: var(--accent);
     }
@@ -168,6 +177,8 @@
       border: 1px solid var(--border);
       padding: 20px;
       margin-bottom: 20px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .report-title {
@@ -188,8 +199,13 @@
       background: #000;
     }
 
+    .report-meta {
+      min-width: 0;
+    }
+
     .report-meta p {
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
     }
 
     .label {
@@ -203,6 +219,7 @@
       border: 1px solid var(--accent);
       padding: 24px;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .discord-handle {
@@ -223,7 +240,7 @@
   <!-- 5-Second Loading Screen -->
   <div id="loading-screen">
     <div class="spinner"></div>
-    <div class="loading-text">ACCESSING IRTMRC DATABASE...</div>
+    <div class="loading-text">ACCESSING IRTM DATABASE...</div>
     <div class="progress-bar">
       <div class="progress-fill"></div>
     </div>
@@ -235,6 +252,7 @@
       <div class="clearance-tag">[CLASSIFIED ARCHIVE // LEVEL 2 CLEARANCE]</div>
       <h1>The Internet Roadtrip Mutant Research Centre Files</h1>
       <p class="founder-note">Founded by <strong>iambaldbald_24113</strong> on Discord.</p>
+      <p class="co-founder-note">Co-founder: <strong>daim.p</strong></p>
     </header>
 
     <div class="nav-buttons">
